@@ -1,0 +1,84 @@
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
+
+[project]
+name = "mcserverapp"
+version = "0.1.0"
+description = "Minecraft Server Management & Cloud Deployment Application"
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [
+    {name = "kanata10101"}
+]
+keywords = ["minecraft", "server", "aws", "azure", "cloud"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+]
+
+dependencies = [
+    "fastapi==0.104.1",
+    "uvicorn[standard]==0.24.0",
+    "pydantic==2.5.0",
+    "pydantic-settings==2.1.0",
+    "python-dotenv==1.0.0",
+    "boto3==1.29.7",
+    "azure-common==1.1.28",
+    "azure-mgmt-compute==33.0.0",
+    "azure-identity==1.14.0",
+    "requests==2.31.0",
+    "aiohttp==3.9.1",
+    "sqlalchemy==2.0.23",
+    "alembic==1.13.0",
+    "psycopg2-binary==2.9.9",
+    "redis==5.0.1",
+    "python-multipart==0.0.6",
+    "python-jose[cryptography]==3.3.0",
+    "passlib[bcrypt]==1.7.4",
+    "pyjwt==2.8.1",
+    "httpx==0.25.2",
+    "loguru==0.7.2",
+    "tomli==2.0.1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest==7.4.3",
+    "pytest-asyncio==0.21.1",
+    "pytest-cov==4.1.0",
+    "black==23.12.0",
+    "flake8==6.1.0",
+    "isort==5.13.2",
+    "mypy==1.7.1",
+    "pre-commit==3.5.0",
+]
+
+[project.urls]
+"Homepage" = "https://github.com/kanata10101/MCServerApp"
+"Bug Tracker" = "https://github.com/kanata10101/MCServerApp/issues"
+"Repository" = "https://github.com/kanata10101/MCServerApp.git"
+
+[tool.black]
+line-length = 100
+target-version = ["py39", "py310", "py311"]
+
+[tool.isort]
+profile = "black"
+line_length = 100
+
+[tool.mypy]
+python_version = "3.9"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = false
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+addopts = "-v --cov=app --cov-report=html"
